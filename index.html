@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SquareFace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main>
+        <img class="logo" src="logo.svg" alt="SquareFace Logo">
+        <div class="layout-container">
+            <div class="interactive-container">
+    
+                <div class="spotlight-wrapper">
+                    <img class="base-image" src="product-image.png" alt="The product...">
+                </div>
+                
+                <img class="led-overlay" src="leds-mask.png" alt="LED lights">
+    
+
+    
+            </div>
+            <section class="form-section">
+                <h2>keep up to date</h2>
+                <form id="signup-form">
+                    <input type="text" id="name" name="name" placeholder="Name" required>
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                    <select id="golfer-type" name="golfer_type" required>
+                        <option value="" disabled selected>I am a...</option>
+                        <option value="Pro Golfer">Pro Golfer</option>
+                        <option value="Competitive Amateur">Competitive Amateur</option>
+                        <option value="Keen Amateur">Keen Amateur</option>
+                        <option value="Beginner">Beginner</option>
+                    </select>
+                    <button type="submit">Subscribe</button>
+                </form>
+                <p id="form-message"></p>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

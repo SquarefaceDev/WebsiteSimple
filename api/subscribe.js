@@ -21,7 +21,7 @@ export default async function handler(req, res) {
     const api_url = 'https://api.buttondown.email/v1/subscribers';
 
     const payload = {
-        email: email,
+        email_address: email,
         referral_code: referral_code,
         metadata: {
             name: name,

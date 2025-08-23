@@ -4,51 +4,80 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageEl = document.querySelector('#form-message');
 
     // 1. Interactive Image Logic
-    container.addEventListener('mousemove', (e) => {
-        const rect = container.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-        // Update CSS variables for spotlight position
-        container.style.setProperty('--x', `${x}px`);
-        container.style.setProperty('--y', `${y}px`);
+    if (isMobile) {
+        // --- Mobile Logic: Smooth, continuous animation ---
 
-        // Control the "sequence" of lights by mapping the horizontal mouse
-        // position to a 0-360 degree hue rotation.
-        const hue = (x / rect.width) * 360;
-        container.style.setProperty('--hue', `${hue}deg`);
-    });
-
-    // Add this listener for mobile devices
-    window.addEventListener('deviceorientation', (e) => {
         const rect = container.getBoundingClientRect();
 
-        // gamma is the side-to-side tilt (-90 to 90)
-        // beta is the front-to-back tilt (-180 to 180)
-        const { beta, gamma } = e;
+        // Initialize state: position, velocity, and color
+        let x = Math.random() * rect.width;
+        let y = Math.random() * rect.height;
+        let vx = (Math.random() - 0.5) * 3; // Horizontal speed & direction
+        let vy = (Math.random() - 0.5) * 3; // Vertical speed & direction
+        let hue = Math.random() * 360;
 
-        // Normalize the tilt values to a 0-1 range
-        const xTilt = (gamma + 90) / 180;
-        const yTilt = (beta + 90) / 180; // Adjust range as needed
+        function animate() {
+            // 1. Update position based on velocity
+            x += vx;
+            y += vy;
+            hue = (hue + 0.25) % 360; // Slowly cycle through colors
 
-        // Map the tilt range to the container's dimensions
-        const x = rect.width * xTilt;
-        const y = rect.height * yTilt;
-        const hue = xTilt * 360;
+            // 2. Check for boundaries and "bounce"
+            if (x <= 0 || x >= rect.width) {
+                vx *= -1; // Reverse horizontal direction
+            }
+            if (y <= 0 || y >= rect.height) {
+                vy *= -1; // Reverse vertical direction
+            }
 
-        container.style.setProperty('--x', `${x}px`);
-        container.style.setProperty('--y', `${y}px`);
-        container.style.setProperty('--hue', `${hue}deg`);
-    });
+            if (Math.random() < 0.15) {
+                vx += (Math.random() - 0.5) * 0.75;
+                vy += (Math.random() - 0.5) * 0.75;
 
-    // 2. Form Submission Logic
+                // Clamp the velocity to prevent it from getting too fast.
+                const maxSpeed = 2;
+                vx = Math.max(-maxSpeed, Math.min(maxSpeed, vx));
+                vy = Math.max(-maxSpeed, Math.min(maxSpeed, vy));
+            }
+
+            // 3. Apply the new values to the CSS variables
+            container.style.setProperty('--x', `${x}px`);
+            container.style.setProperty('--y', `${y}px`);
+            container.style.setProperty('--hue', `${hue}deg`);
+
+            // 4. Request the next animation frame to create a smooth loop
+            requestAnimationFrame(animate);
+        }
+
+        // Start the animation loop
+        animate();
+
+    } else {
+        // --- Desktop Logic: Use the mouse position ---
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            container.style.setProperty('--x', `${x}px`);
+            container.style.setProperty('--y', `${y}px`);
+
+            const hue = (x / rect.width) * 360;
+            container.style.setProperty('--hue', `${hue}deg`);
+        });
+    }
+
+
+    // 2. Form Submission Logic (This part is unchanged)
     form.addEventListener('submit', async (e) => {
-        e.preventDefault(); // Stop the browser from refreshing
+        e.preventDefault(); 
         
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
 
-        // Parse the referral code "ref" from the URL if there is one:
         const urlParams = new URLSearchParams(window.location.search);
         data.referral_code = urlParams.get('ref') || "";
 

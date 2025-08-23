@@ -88,7 +88,6 @@ button:hover {
     grid-area: 1 / 1 / 2 / 2;
     overflow: hidden;
     
-    /* The mask is MOVED here */
     mask-image: radial-gradient(
         circle 150px at var(--x) var(--y),
         black 0%,
@@ -150,6 +149,21 @@ button:hover {
         flex-direction: column;
         align-items: center;
         gap: 2rem; /* Adds some space between the image and the form */
+    }
+
+    .spotlight-wrapper {
+        mask-image: radial-gradient(
+            circle 60px at var(--x) var(--y),
+            black 0%,
+            rgba(0, 0, 0, 0.2) 85%,
+            transparent 100%
+        );
+        -webkit-mask-image: radial-gradient(
+            circle 60px at var(--x) var(--y),
+            black 0%,
+            rgba(0, 0, 0, 0.2) 85%,
+            transparent 100%
+        );
     }
 
     /* Reset form-specific alignment and margin */

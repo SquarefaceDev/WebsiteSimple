@@ -12,7 +12,7 @@ body {
     color: #eee;
     font-family: "Funnel Display", sans-serif;
     display: grid;
-    place-items: center;
+    place-items: start center;
     min-height: 100vh;
     margin: 0;
     text-align: center;
@@ -105,16 +105,18 @@ button:hover {
 
 .base-image {
     display: block;
-    width: auto;
-    height: 80vh;
+    width: 90%;
+    height: auto;
+    max-height: 80vh;
     margin: 0 auto;
 }
 
 .led-overlay {
     grid-area: 1 / 1 / 2 / 2;
     pointer-events: none;
-    width: auto;
-    height: 80vh;
+    width: 90%;
+    height: auto;
+    max-height: 80vh;
     margin: 0 auto;
 
     filter: 
@@ -139,4 +141,32 @@ button:hover {
 .interactive-container,
 .form-section {
     grid-area: 1 / 1 / 2 / 2;
+}
+
+@media (max-width: 800px) {
+    /* Change the layout container to a vertical flexbox */
+    .layout-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem; /* Adds some space between the image and the form */
+    }
+
+    /* Reset form-specific alignment and margin */
+    .form-section {
+        align-self: auto;
+        justify-self: auto;
+        margin-left: 0;
+    }
+
+    /* Reduce image max-height to prevent scrolling on mobile */
+    .base-image,
+    .led-overlay {
+        max-height: 60vh;
+    }
+
+    .logo {
+        width: 80%;
+        margin: 0.5rem;
+    }
 }

@@ -4,7 +4,7 @@ export default async function handler(req, res) {
         return res.status(405).json({ message: 'Method Not Allowed' });
     }
 
-    const { email, name, golfer_type, referral_code } = req.body;
+    const { email, name, lastname, golfer_type, referral_code } = req.body;
 
     // Basic validation
     if (!email) {
@@ -25,6 +25,7 @@ export default async function handler(req, res) {
         referral_code: referral_code,
         metadata: {
             name: name,
+            lastname: lastname,
             level: golfer_type,
         },
     };

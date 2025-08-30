@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image & Filter Test</title>
+    <style>
+        body {
+            background-color: #555; /* Grey background to see effects */
+            padding: 50px;
+            font-family: sans-serif;
+            color: white;
+        }
+        .test-image {
+            width: 100%;
+            background-color: #00000000; /* Faint white box to show the image boundary */
+        }
+        .test-image-shadow {
+            filter: drop-shadow(0px 5px 10px rgb(255, 0, 0));
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Test 1: Your Image File</h1>
+    <img class="test-image test-image-shadow" src="led1-mask.png" alt="Your LED Mask">
+
+</body>
+</html>

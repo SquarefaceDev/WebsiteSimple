@@ -4,11 +4,13 @@
 :root {
     --x: 50%;
     --y: 50%;
-    --hue: 0;
+    --hue-1: #a722ac;
+    --hue-2: #00000000;
+    --hue-3: #00000000;
 }
 
 body {
-    background-color: #000;
+    background-color: #000000;
     color: #eee;
     font-family: "Funnel Display", sans-serif;
     display: grid;
@@ -87,7 +89,7 @@ button:hover {
 .spotlight-wrapper {
     grid-area: 1 / 1 / 2 / 2;
     overflow: hidden;
-    
+
     mask-image: radial-gradient(
         circle 150px at var(--x) var(--y),
         black 0%,
@@ -112,24 +114,43 @@ button:hover {
 
 .led-overlay {
     grid-area: 1 / 1 / 2 / 2;
-    pointer-events: none;
+    background-color: #00000000;
+}
+
+.led-1, .led-2, .led-3 {
+    position: absolute;
+    inset: 0;
     width: 90%;
-    height: auto;
-    max-height: 80vh;
+    height: 100%;
     margin: 0 auto;
+    pointer-events: none;
 
-    filter: 
-        /* 1. Change color from white to the target color */
-        hue-rotate(var(--hue)) 
-        
-        /* 2. Make the color super vibrant */
-        saturate(3)
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
 
-        /* 3. Make the LED core intensely bright */
-        brightness(2) 
-        
-        /* 4. Create the colored outer glow */
-        drop-shadow(0 0 7px hsl(var(--hue), 100%, 65%));
+/* --- Individual settings for each LED --- */
+/* The main div and the ::before pseudo-element get the same mask and color */
+.led-1 {
+    -webkit-mask-image: url('led1.png');
+    mask-image: url('led1.png');
+    background-color: var(--hue-1);
+}
+
+.led-2 {
+    -webkit-mask-image: url('led2.png');
+    mask-image: url('led2.png');
+    background-color: var(--hue-2);
+}
+
+.led-3 {
+    -webkit-mask-image: url('led3.png');
+    mask-image: url('led3.png');
+    background-color: var(--hue-3);
 }
 
 .layout-container {

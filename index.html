@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SquareFace</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,15 +18,16 @@
                     <img class="base-image" src="product-image.png" alt="The product...">
                 </div>
                 
-                <img class="led-overlay" src="leds-mask.png" alt="LED lights">
-    
+                <div class="led-overlay led-1"></div>
+                <div class="led-overlay led-2"></div>
+                <div class="led-overlay led-3"></div>
 
-    
             </div>
             <section class="form-section">
                 <h2>Don't miss out</h2>
                 <form id="signup-form">
-                    <input type="text" id="name" name="name" placeholder="Name" required>
+                    <input type="text" id="name" name="name" placeholder="First Name" required>
+                    <input type="text" id="lastname" name="lastname" placeholder="Last Name" required>
                     <input type="email" id="email" name="email" placeholder="Email" required>
                     <select id="golfer-type" name="golfer_type" required>
                         <option value="" disabled selected>I am a...</option>

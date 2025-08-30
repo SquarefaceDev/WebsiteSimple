@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // 3. Apply the new values to the CSS variables
             container.style.setProperty('--x', `${x}px`);
             container.style.setProperty('--y', `${y}px`);
-            container.style.setProperty('--hue', `${hue}deg`);
+            setLEDColors(x);
 
             // 4. Request the next animation frame to create a smooth loop
             requestAnimationFrame(animate);
@@ -59,17 +59,99 @@ document.addEventListener('DOMContentLoaded', () => {
 
         container.addEventListener('mousemove', (e) => {
             const rect = container.getBoundingClientRect();
-            const x = e.clientX - rect.left;
+            const x = e.clientX;// - rect.left;
             const y = e.clientY - rect.top;
 
             container.style.setProperty('--x', `${x}px`);
             container.style.setProperty('--y', `${y}px`);
 
-            const hue = (x / rect.width) * 360;
-            container.style.setProperty('--hue', `${hue}deg`);
+            setLEDColors(x);
         });
     }
 
+    function setLEDColors(x) {
+        const normX = (x / container.clientWidth) * 2 - 1;
+
+        if (Math.abs(normX) < 0.05) {
+            // Set all LEDs green
+            container.style.setProperty('--hue-1', '#00ff00');
+            container.style.setProperty('--hue-2', '#00ff00');
+            container.style.setProperty('--hue-3', '#00ff00');
+            return;
+        }
+
+        const isLeft = normX < 0;
+
+        let led1Color = '#000000';
+        let led3Color = '#000000';
+        if (isLeft) {
+            led1Color = getLedHue(x, false);
+        } else {
+            led3Color = getLedHue(x, false);
+        }
+        const led2Color = getLedHue(x, true);
+
+        container.style.setProperty('--hue-1', led1Color);
+        container.style.setProperty('--hue-2', led2Color);
+        container.style.setProperty('--hue-3', led3Color);
+    }
+
+    function hexToRgb(hex) {
+        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result ? {
+            r: parseInt(result[1], 16),
+            g: parseInt(result[2], 16),
+            b: parseInt(result[3], 16)
+        } : null;
+    }
+
+    function rgbToHex(r, g, b) {
+        const toHex = c => ('0' + Math.round(c).toString(16)).slice(-2);
+        return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+    }
+
+    function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+    }
+
+    function getEasedColor(value, min, max) {
+        const colors = ['#0055ff', '#fb00ff', '#fe0102'];
+        const clampedValue = Math.max(min, Math.min(value, max));
+        const percent = (clampedValue - min) / (max - min) || 0;
+        const colorIndex = percent * (colors.length - 1);
+        const lowerIndex = Math.floor(colorIndex);
+        const upperIndex = Math.ceil(colorIndex);
+
+        if (lowerIndex === upperIndex) return colors[lowerIndex];
+
+        const interpolationFactor = colorIndex - lowerIndex;
+        const easedFactor = easeOutCubic(interpolationFactor);
+
+        const lowerColor = hexToRgb(colors[lowerIndex]);
+        const upperColor = hexToRgb(colors[upperIndex]);
+
+        const r = lowerColor.r + (upperColor.r - lowerColor.r) * easedFactor;
+        const g = lowerColor.g + (upperColor.g - lowerColor.g) * easedFactor;
+        const b = lowerColor.b + (upperColor.b - lowerColor.b) * easedFactor;
+
+        return rgbToHex(r, g, b);
+    }
+
+    function getLedHue(x, discrete) {
+        const offsetX = x - (container.clientWidth / 2);
+        const normalizedX = (offsetX / container.clientWidth) * 2;
+        const absNormalizedX = Math.abs(normalizedX);
+
+        if (!discrete) {
+            // Continuous color for side LEDs based on normalized value (0 to 1)
+            return getEasedColor(absNormalizedX, 0, 1);
+        }
+
+        const numSteps = 8; 
+        const stepIndex = Math.floor(absNormalizedX * numSteps);
+        const discretizedNormalizedX = stepIndex / numSteps;
+        return getEasedColor(discretizedNormalizedX, 0, 1);
+    }
 
     // 2. Form Submission Logic (This part is unchanged)
     form.addEventListener('submit', async (e) => {

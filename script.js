@@ -22,13 +22,12 @@ document.addEventListener('DOMContentLoaded', () => {
             // 1. Update position based on velocity
             x += vx;
             y += vy;
-            hue = (hue + 0.25) % 360; // Slowly cycle through colors
 
             // 2. Check for boundaries and "bounce"
             if (x <= 0 || x >= rect.width) {
                 vx *= -1; // Reverse horizontal direction
             }
-            if (y <= 0 || y >= rect.height) {
+            if (y <= 0 || y >= (rect.height * 0.5)) {
                 vy *= -1; // Reverse vertical direction
             }
 

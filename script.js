@@ -8,12 +8,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (isMobile) {
         // --- Mobile Logic: Smooth, continuous animation ---
-
         const rect = container.getBoundingClientRect();
 
-        // Initialize state: position, velocity, and color
-        let x = Math.random() * rect.width;
-        let y = Math.random() * rect.height;
+        // Initialize state: start in the center
+        let x = rect.width *0.5;
+        let y = rect.height * 0.5;
         let vx = (Math.random() - 0.5) * 3; // Horizontal speed & direction
         let vy = (Math.random() - 0.5) * 3; // Vertical speed & direction
         let hue = Math.random() * 360;
@@ -27,6 +26,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (x <= 0 || x >= rect.width) {
                 vx *= -1; // Reverse horizontal direction
             }
+
+            // Make sure that the y position stays within the upper half of the container
             if (y <= 0 || y >= (rect.height * 0.5)) {
                 vy *= -1; // Reverse vertical direction
             }

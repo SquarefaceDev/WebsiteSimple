@@ -150,6 +150,41 @@ h1, h2 {
     grid-area: 1 / 1 / 2 / 2;
 }
 
+footer {
+    padding: 2rem;
+}
+
+footer a {
+    color: #888;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+.policy {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1rem 2rem 3rem;
+    text-align: left;
+}
+
+.policy p {
+    line-height: 1.6;
+    color: #ccc;
+}
+
+.policy a {
+    color: #aaa;
+}
+
+.policy .updated {
+    color: #888;
+    font-size: 0.85rem;
+}
+
 @media (max-width: 800px) {
     /* Change the layout container to a vertical flexbox */
     .layout-container {

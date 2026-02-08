@@ -43,7 +43,8 @@ h1, h2 {
     border-radius: 12px;
 }
 
-button {
+.cta-button {
+    display: inline-block;
     color: #fff;
     margin: 1rem;
     background-color: #ffffff3c;
@@ -52,27 +53,13 @@ button {
     border-radius: 2px;
     cursor: pointer;
     transition: background-color 0.3s;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: inherit;
 }
 
-input, select {
-    color: #fff;
-    background-color: #ffffff3c;
-    border: none;
-    padding: 0.5rem 1rem;
-    border-radius: 2px;
-    margin: 0.25rem;
-}
-
-select:open {
-    color: #323232;
-}
-
-input {
-    max-width: 145px;
-}
-
-button:hover {
-    background-color: #5e5e5e
+.cta-button:hover {
+    background-color: #5e5e5e;
 }
 
 .logo {

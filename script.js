@@ -1,8 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const container = document.querySelector('main');
-    const form = document.querySelector('#signup-form');
-    const messageEl = document.querySelector('#form-message');
-
     // 1. Interactive Image Logic
     const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
@@ -153,39 +150,4 @@ document.addEventListener('DOMContentLoaded', () => {
         return getEasedColor(discretizedNormalizedX, 0, 1);
     }
 
-    // 2. Form Submission Logic (This part is unchanged)
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault(); 
-        
-        const formData = new FormData(form);
-        const data = Object.fromEntries(formData.entries());
-
-        const urlParams = new URLSearchParams(window.location.search);
-        data.referral_code = urlParams.get('ref') || "";
-
-        messageEl.textContent = 'Subscribing...';
-        messageEl.classList.remove('error');
-
-        try {
-            const response = await fetch('/api/subscribe', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(data),
-            });
-
-            if (!response.ok) {
-                throw new Error('Something went wrong. Please try again.');
-            }
-
-            const result = await response.json();
-            messageEl.textContent = "Success! Thanks for subscribing. 👍";
-            form.reset();
-
-        } catch (error) {
-            messageEl.textContent = error.message;
-            messageEl.classList.add('error');
-        }
-    });
 });
